@@ -1,165 +1,165 @@
 === R25 run 1 ===
-Sort  (cost=514444.53..514444.56 rows=12 width=49) (actual time=1034.839..1039.440 rows=9.00 loops=1)
+Sort  (cost=512019.31..512019.34 rows=12 width=49) (actual time=1592.731..1647.828 rows=9.00 loops=1)
   Sort Key: (round(avg((EXTRACT(epoch FROM ((min(m.sent_at) FILTER (WHERE (m.sender_id = l.seller_id))) - (min(m.sent_at) FILTER (WHERE (m.sender_id = t.buyer_id))))) / '60'::numeric)), 1))
   Sort Method: quicksort  Memory: 25kB
-  Buffers: shared hit=10834 read=126097 written=1, temp read=17230 written=17270
-  ->  HashAggregate  (cost=514444.14..514444.32 rows=12 width=49) (actual time=1034.827..1039.430 rows=9.00 loops=1)
+  Buffers: shared hit=6777 read=125468 written=126, temp read=17297 written=17340
+  ->  HashAggregate  (cost=512018.92..512019.10 rows=12 width=49) (actual time=1592.717..1647.815 rows=9.00 loops=1)
         Group Key: c.category_name
         Batches: 1  Memory Usage: 32kB
-        Buffers: shared hit=10831 read=126097 written=1, temp read=17230 written=17270
-        ->  Hash Join  (cost=161340.81..512967.91 rows=98415 width=25) (actual time=310.804..974.320 rows=392360.00 loops=1)
+        Buffers: shared hit=6774 read=125468 written=126, temp read=17297 written=17340
+        ->  Hash Join  (cost=157057.83..510522.40 rows=99768 width=25) (actual time=415.808..1577.358 rows=397837.00 loops=1)
               Hash Cond: (l.category_id = c.category_id)
-              Buffers: shared hit=10831 read=126097 written=1, temp read=17230 written=17270
-              ->  GroupAggregate  (cost=161339.54..492167.15 rows=1640258 width=26) (actual time=310.789..941.455 rows=392360.00 loops=1)
+              Buffers: shared hit=6774 read=125468 written=126, temp read=17297 written=17340
+              ->  GroupAggregate  (cost=157056.56..489435.85 rows=1662795 width=26) (actual time=415.795..1540.835 rows=397837.00 loops=1)
                     Group Key: t.thread_id, l.category_id
                     Filter: (min(m.sent_at) FILTER (WHERE (m.sender_id = l.seller_id)) IS NOT NULL)
-                    Rows Removed by Filter: 78240
-                    Buffers: shared hit=10830 read=126097 written=1, temp read=17230 written=17270
-                    ->  Merge Join  (cost=161339.54..450954.62 rows=1648501 width=42) (actual time=310.782..833.086 rows=1645780.00 loops=1)
+                    Rows Removed by Filter: 79280
+                    Buffers: shared hit=6773 read=125468 written=126, temp read=17297 written=17340
+                    ->  Merge Join  (cost=157056.56..447657.07 rows=1671151 width=42) (actual time=415.789..1423.454 rows=1670199.00 loops=1)
                           Merge Cond: (t.thread_id = m.thread_id)
-                          Buffers: shared hit=10830 read=126097 written=1, temp read=17230 written=17270
-                          ->  Gather Merge  (cost=161338.51..216187.00 rows=470938 width=26) (actual time=310.758..345.782 rows=470600.00 loops=1)
+                          Buffers: shared hit=6773 read=125468 written=126, temp read=17297 written=17340
+                          ->  Gather Merge  (cost=157048.31..212656.63 rows=477462 width=26) (actual time=415.765..507.664 rows=477117.00 loops=1)
                                 Workers Planned: 2
                                 Workers Launched: 2
-                                Buffers: shared hit=10515 read=90631, temp read=17230 written=17270
-                                ->  Sort  (cost=160338.49..160829.05 rows=196224 width=26) (actual time=308.635..315.248 rows=156866.67 loops=3)
+                                Buffers: shared hit=5484 read=90975, temp read=17297 written=17340
+                                ->  Sort  (cost=156048.29..156545.64 rows=198942 width=26) (actual time=413.117..420.818 rows=159039.00 loops=3)
                                       Sort Key: t.thread_id, l.category_id
-                                      Sort Method: external merge  Disk: 6520kB
-                                      Buffers: shared hit=10515 read=90631, temp read=17230 written=17270
-                                      Worker 0:  Sort Method: external merge  Disk: 6456kB
+                                      Sort Method: external merge  Disk: 7000kB
+                                      Buffers: shared hit=5484 read=90975, temp read=17297 written=17340
+                                      Worker 0:  Sort Method: external merge  Disk: 6248kB
                                       Worker 1:  Sort Method: external merge  Disk: 6416kB
-                                      ->  Parallel Hash Join  (cost=18640.70..138391.30 rows=196224 width=26) (actual time=208.994..283.958 rows=156866.67 loops=3)
+                                      ->  Parallel Hash Join  (cost=18694.17..133779.41 rows=198942 width=26) (actual time=294.494..383.874 rows=159039.00 loops=3)
                                             Hash Cond: (l.listing_id = t.listing_id)
-                                            Buffers: shared hit=10485 read=90631, temp read=14806 written=14840
-                                            ->  Parallel Seq Scan on listings l  (cost=0.00..102313.00 rows=1000000 width=18) (actual time=0.042..57.446 rows=800000.00 loops=3)
-                                                  Buffers: shared hit=8853 read=83460
-                                            ->  Parallel Hash  (cost=15037.90..15037.90 rows=196224 width=24) (actual time=78.640..78.640 rows=156866.67 loops=3)
+                                            Buffers: shared hit=5454 read=90975, temp read=14839 written=14876
+                                            ->  Parallel Seq Scan on listings l  (cost=0.00..97622.77 rows=999878 width=18) (actual time=0.059..58.034 rows=800000.00 loops=3)
+                                                  Buffers: shared hit=4608 read=83016
+                                            ->  Parallel Hash  (cost=15041.39..15041.39 rows=198942 width=24) (actual time=43.953..43.954 rows=159039.00 loops=3)
                                                   Buckets: 131072  Batches: 4  Memory Usage: 7584kB
-                                                  Buffers: shared hit=1632 read=7171, temp written=1916
-                                                  ->  Parallel Seq Scan on chat_threads t  (cost=0.00..15037.90 rows=196224 width=24) (actual time=0.659..65.204 rows=156866.67 loops=3)
+                                                  Buffers: shared hit=846 read=7959, temp written=1944
+                                                  ->  Parallel Seq Scan on chat_threads t  (cost=0.00..15041.39 rows=198942 width=24) (actual time=0.041..15.111 rows=159039.00 loops=3)
                                                         Filter: (created_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone)
-                                                        Rows Removed by Filter: 242167
-                                                        Buffers: shared hit=1632 read=7171
-                          ->  Index Only Scan using idx_chat_messages_thread_sent on chat_messages m  (cost=0.43..206633.30 rows=4190404 width=24) (actual time=0.017..332.527 rows=4190574.00 loops=1)
-                                Heap Fetches: 53
+                                                        Rows Removed by Filter: 240090
+                                                        Buffers: shared hit=846 read=7959
+                          ->  Index Only Scan using idx_chat_messages_thread_sent on chat_messages m  (cost=0.43..206620.54 rows=4190941 width=24) (actual time=0.018..748.909 rows=4190915.00 loops=1)
+                                Heap Fetches: 0
                                 Index Searches: 1
-                                Buffers: shared hit=315 read=35466 written=1
-              ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.007..0.007 rows=12.00 loops=1)
+                                Buffers: shared hit=1289 read=34493 written=126
+              ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.006..0.006 rows=12.00 loops=1)
                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
                     Buffers: shared hit=1
-                    ->  Seq Scan on categories c  (cost=0.00..1.12 rows=12 width=11) (actual time=0.004..0.004 rows=12.00 loops=1)
+                    ->  Seq Scan on categories c  (cost=0.00..1.12 rows=12 width=11) (actual time=0.003..0.004 rows=12.00 loops=1)
                           Buffers: shared hit=1
 Planning:
-  Buffers: shared hit=657 read=17
-Planning Time: 1.095 ms
-Execution Time: 1040.735 ms
+  Buffers: shared hit=670 read=2
+Planning Time: 1.105 ms
+Execution Time: 1650.784 ms
 === R25 run 2 ===
-Sort  (cost=514444.53..514444.56 rows=12 width=49) (actual time=920.820..926.173 rows=9.00 loops=1)
+Sort  (cost=512019.31..512019.34 rows=12 width=49) (actual time=1073.877..1138.548 rows=9.00 loops=1)
   Sort Key: (round(avg((EXTRACT(epoch FROM ((min(m.sent_at) FILTER (WHERE (m.sender_id = l.seller_id))) - (min(m.sent_at) FILTER (WHERE (m.sender_id = t.buyer_id))))) / '60'::numeric)), 1))
   Sort Method: quicksort  Memory: 25kB
-  Buffers: shared hit=45 read=136886, temp read=17229 written=17270
-  ->  HashAggregate  (cost=514444.14..514444.32 rows=12 width=49) (actual time=920.809..926.163 rows=9.00 loops=1)
+  Buffers: shared hit=39 read=132206 written=79, temp read=17298 written=17335
+  ->  HashAggregate  (cost=512018.92..512019.10 rows=12 width=49) (actual time=1073.864..1138.537 rows=9.00 loops=1)
         Group Key: c.category_name
         Batches: 1  Memory Usage: 32kB
-        Buffers: shared hit=42 read=136886, temp read=17229 written=17270
-        ->  Hash Join  (cost=161340.81..512967.91 rows=98415 width=25) (actual time=276.883..858.437 rows=392360.00 loops=1)
+        Buffers: shared hit=36 read=132206 written=79, temp read=17298 written=17335
+        ->  Hash Join  (cost=157057.83..510522.40 rows=99768 width=25) (actual time=448.415..1075.046 rows=397837.00 loops=1)
               Hash Cond: (l.category_id = c.category_id)
-              Buffers: shared hit=42 read=136886, temp read=17229 written=17270
-              ->  GroupAggregate  (cost=161339.54..492167.15 rows=1640258 width=26) (actual time=276.867..824.940 rows=392360.00 loops=1)
+              Buffers: shared hit=36 read=132206 written=79, temp read=17298 written=17335
+              ->  GroupAggregate  (cost=157056.56..489435.85 rows=1662795 width=26) (actual time=448.387..1041.345 rows=397837.00 loops=1)
                     Group Key: t.thread_id, l.category_id
                     Filter: (min(m.sent_at) FILTER (WHERE (m.sender_id = l.seller_id)) IS NOT NULL)
-                    Rows Removed by Filter: 78240
-                    Buffers: shared hit=41 read=136886, temp read=17229 written=17270
-                    ->  Merge Join  (cost=161339.54..450954.62 rows=1648501 width=42) (actual time=276.861..714.707 rows=1645780.00 loops=1)
+                    Rows Removed by Filter: 79280
+                    Buffers: shared hit=36 read=132205 written=79, temp read=17298 written=17335
+                    ->  Merge Join  (cost=157056.56..447657.07 rows=1671151 width=42) (actual time=448.381..927.763 rows=1670199.00 loops=1)
                           Merge Cond: (t.thread_id = m.thread_id)
-                          Buffers: shared hit=41 read=136886, temp read=17229 written=17270
-                          ->  Gather Merge  (cost=161338.51..216187.00 rows=470938 width=26) (actual time=276.831..313.794 rows=470600.00 loops=1)
+                          Buffers: shared hit=36 read=132205 written=79, temp read=17298 written=17335
+                          ->  Gather Merge  (cost=157048.31..212656.63 rows=477462 width=26) (actual time=448.357..544.814 rows=477117.00 loops=1)
                                 Workers Planned: 2
                                 Workers Launched: 2
-                                Buffers: shared hit=34 read=101112, temp read=17229 written=17270
-                                ->  Sort  (cost=160338.49..160829.05 rows=196224 width=26) (actual time=275.404..282.493 rows=156866.67 loops=3)
+                                Buffers: shared hit=30 read=96429, temp read=17298 written=17335
+                                ->  Sort  (cost=156048.29..156545.64 rows=198942 width=26) (actual time=444.886..451.760 rows=159039.00 loops=3)
                                       Sort Key: t.thread_id, l.category_id
-                                      Sort Method: external merge  Disk: 6480kB
-                                      Buffers: shared hit=34 read=101112, temp read=17229 written=17270
-                                      Worker 0:  Sort Method: external merge  Disk: 6488kB
-                                      Worker 1:  Sort Method: external merge  Disk: 6424kB
-                                      ->  Parallel Hash Join  (cost=18640.70..138391.30 rows=196224 width=26) (actual time=144.076..251.551 rows=156866.67 loops=3)
+                                      Sort Method: external merge  Disk: 6968kB
+                                      Buffers: shared hit=30 read=96429, temp read=17298 written=17335
+                                      Worker 0:  Sort Method: external merge  Disk: 6200kB
+                                      Worker 1:  Sort Method: external merge  Disk: 6488kB
+                                      ->  Parallel Hash Join  (cost=18694.17..133779.41 rows=198942 width=26) (actual time=307.505..407.932 rows=159039.00 loops=3)
                                             Hash Cond: (l.listing_id = t.listing_id)
-                                            Buffers: shared hit=4 read=101112, temp read=14805 written=14840
-                                            ->  Parallel Seq Scan on listings l  (cost=0.00..102313.00 rows=1000000 width=18) (actual time=0.048..48.011 rows=800000.00 loops=3)
-                                                  Buffers: shared hit=4 read=92309
-                                            ->  Parallel Hash  (cost=15037.90..15037.90 rows=196224 width=24) (actual time=26.322..26.322 rows=156866.67 loops=3)
-                                                  Buckets: 131072  Batches: 4  Memory Usage: 7616kB
-                                                  Buffers: shared read=8803, temp written=1912
-                                                  ->  Parallel Seq Scan on chat_threads t  (cost=0.00..15037.90 rows=196224 width=24) (actual time=0.033..14.184 rows=156866.67 loops=3)
+                                            Buffers: shared read=96429, temp read=14841 written=14872
+                                            ->  Parallel Seq Scan on listings l  (cost=0.00..97622.77 rows=999878 width=18) (actual time=0.069..74.123 rows=800000.00 loops=3)
+                                                  Buffers: shared read=87624
+                                            ->  Parallel Hash  (cost=15041.39..15041.39 rows=198942 width=24) (actual time=43.543..43.544 rows=159039.00 loops=3)
+                                                  Buckets: 131072  Batches: 4  Memory Usage: 7584kB
+                                                  Buffers: shared read=8805, temp written=1944
+                                                  ->  Parallel Seq Scan on chat_threads t  (cost=0.00..15041.39 rows=198942 width=24) (actual time=0.054..17.423 rows=159039.00 loops=3)
                                                         Filter: (created_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone)
-                                                        Rows Removed by Filter: 242167
-                                                        Buffers: shared read=8803
-                          ->  Index Only Scan using idx_chat_messages_thread_sent on chat_messages m  (cost=0.43..206633.30 rows=4190404 width=24) (actual time=0.021..243.293 rows=4190574.00 loops=1)
-                                Heap Fetches: 53
+                                                        Rows Removed by Filter: 240090
+                                                        Buffers: shared read=8805
+                          ->  Index Only Scan using idx_chat_messages_thread_sent on chat_messages m  (cost=0.43..206620.54 rows=4190941 width=24) (actual time=0.017..224.695 rows=4190915.00 loops=1)
+                                Heap Fetches: 0
                                 Index Searches: 1
-                                Buffers: shared hit=7 read=35774
-              ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.008..0.008 rows=12.00 loops=1)
-                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
-                    Buffers: shared hit=1
-                    ->  Seq Scan on categories c  (cost=0.00..1.12 rows=12 width=11) (actual time=0.005..0.005 rows=12.00 loops=1)
-                          Buffers: shared hit=1
-Planning:
-  Buffers: shared hit=598 read=76
-Planning Time: 2.127 ms
-Execution Time: 927.515 ms
-=== R25 run 3 ===
-Sort  (cost=514444.53..514444.56 rows=12 width=49) (actual time=882.088..885.572 rows=9.00 loops=1)
-  Sort Key: (round(avg((EXTRACT(epoch FROM ((min(m.sent_at) FILTER (WHERE (m.sender_id = l.seller_id))) - (min(m.sent_at) FILTER (WHERE (m.sender_id = t.buyer_id))))) / '60'::numeric)), 1))
-  Sort Method: quicksort  Memory: 25kB
-  Buffers: shared hit=41 read=136890, temp read=17229 written=17270
-  ->  HashAggregate  (cost=514444.14..514444.32 rows=12 width=49) (actual time=882.074..885.560 rows=9.00 loops=1)
-        Group Key: c.category_name
-        Batches: 1  Memory Usage: 32kB
-        Buffers: shared hit=38 read=136890, temp read=17229 written=17270
-        ->  Hash Join  (cost=161340.81..512967.91 rows=98415 width=25) (actual time=276.876..817.409 rows=392360.00 loops=1)
-              Hash Cond: (l.category_id = c.category_id)
-              Buffers: shared hit=38 read=136890, temp read=17229 written=17270
-              ->  GroupAggregate  (cost=161339.54..492167.15 rows=1640258 width=26) (actual time=276.740..784.578 rows=392360.00 loops=1)
-                    Group Key: t.thread_id, l.category_id
-                    Filter: (min(m.sent_at) FILTER (WHERE (m.sender_id = l.seller_id)) IS NOT NULL)
-                    Rows Removed by Filter: 78240
-                    Buffers: shared hit=38 read=136889, temp read=17229 written=17270
-                    ->  Merge Join  (cost=161339.54..450954.62 rows=1648501 width=42) (actual time=276.734..676.053 rows=1645780.00 loops=1)
-                          Merge Cond: (t.thread_id = m.thread_id)
-                          Buffers: shared hit=38 read=136889, temp read=17229 written=17270
-                          ->  Gather Merge  (cost=161338.51..216187.00 rows=470938 width=26) (actual time=276.711..311.647 rows=470600.00 loops=1)
-                                Workers Planned: 2
-                                Workers Launched: 2
-                                Buffers: shared hit=31 read=101115, temp read=17229 written=17270
-                                ->  Sort  (cost=160338.49..160829.05 rows=196224 width=26) (actual time=274.712..281.831 rows=156866.67 loops=3)
-                                      Sort Key: t.thread_id, l.category_id
-                                      Sort Method: external merge  Disk: 6504kB
-                                      Buffers: shared hit=31 read=101115, temp read=17229 written=17270
-                                      Worker 0:  Sort Method: external merge  Disk: 6416kB
-                                      Worker 1:  Sort Method: external merge  Disk: 6472kB
-                                      ->  Parallel Hash Join  (cost=18640.70..138391.30 rows=196224 width=26) (actual time=166.994..251.755 rows=156866.67 loops=3)
-                                            Hash Cond: (l.listing_id = t.listing_id)
-                                            Buffers: shared hit=1 read=101115, temp read=14805 written=14840
-                                            ->  Parallel Seq Scan on listings l  (cost=0.00..102313.00 rows=1000000 width=18) (actual time=0.044..65.025 rows=800000.00 loops=3)
-                                                  Buffers: shared hit=1 read=92312
-                                            ->  Parallel Hash  (cost=15037.90..15037.90 rows=196224 width=24) (actual time=26.015..26.015 rows=156866.67 loops=3)
-                                                  Buckets: 131072  Batches: 4  Memory Usage: 7616kB
-                                                  Buffers: shared read=8803, temp written=1904
-                                                  ->  Parallel Seq Scan on chat_threads t  (cost=0.00..15037.90 rows=196224 width=24) (actual time=0.027..14.048 rows=156866.67 loops=3)
-                                                        Filter: (created_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone)
-                                                        Rows Removed by Filter: 242167
-                                                        Buffers: shared read=8803
-                          ->  Index Only Scan using idx_chat_messages_thread_sent on chat_messages m  (cost=0.43..206633.30 rows=4190404 width=24) (actual time=0.016..209.155 rows=4190574.00 loops=1)
-                                Heap Fetches: 53
-                                Index Searches: 1
-                                Buffers: shared hit=7 read=35774
-              ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.128..0.128 rows=12.00 loops=1)
+                                Buffers: shared hit=6 read=35776 written=79
+              ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.021..0.022 rows=12.00 loops=1)
                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
                     Buffers: shared read=1
-                    ->  Seq Scan on categories c  (cost=0.00..1.12 rows=12 width=11) (actual time=0.124..0.125 rows=12.00 loops=1)
+                    ->  Seq Scan on categories c  (cost=0.00..1.12 rows=12 width=11) (actual time=0.018..0.018 rows=12.00 loops=1)
                           Buffers: shared read=1
 Planning:
-  Buffers: shared hit=605 read=69
-Planning Time: 3.183 ms
-Execution Time: 886.745 ms
+  Buffers: shared hit=588 read=84
+Planning Time: 5.436 ms
+Execution Time: 1418.916 ms
+=== R25 run 3 ===
+Sort  (cost=512019.31..512019.34 rows=12 width=49) (actual time=2519.794..2589.659 rows=9.00 loops=1)
+  Sort Key: (round(avg((EXTRACT(epoch FROM ((min(m.sent_at) FILTER (WHERE (m.sender_id = l.seller_id))) - (min(m.sent_at) FILTER (WHERE (m.sender_id = t.buyer_id))))) / '60'::numeric)), 1))
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=40 read=132205 written=133, temp read=17301 written=17340
+  ->  HashAggregate  (cost=512018.92..512019.10 rows=12 width=49) (actual time=2519.770..2589.637 rows=9.00 loops=1)
+        Group Key: c.category_name
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=37 read=132205 written=133, temp read=17301 written=17340
+        ->  Hash Join  (cost=157057.83..510522.40 rows=99768 width=25) (actual time=1891.332..2525.903 rows=397837.00 loops=1)
+              Hash Cond: (l.category_id = c.category_id)
+              Buffers: shared hit=37 read=132205 written=133, temp read=17301 written=17340
+              ->  GroupAggregate  (cost=157056.56..489435.85 rows=1662795 width=26) (actual time=1891.229..2492.552 rows=397837.00 loops=1)
+                    Group Key: t.thread_id, l.category_id
+                    Filter: (min(m.sent_at) FILTER (WHERE (m.sender_id = l.seller_id)) IS NOT NULL)
+                    Rows Removed by Filter: 79280
+                    Buffers: shared hit=37 read=132204 written=133, temp read=17301 written=17340
+                    ->  Merge Join  (cost=157056.56..447657.07 rows=1671151 width=42) (actual time=1891.220..2382.360 rows=1670199.00 loops=1)
+                          Merge Cond: (t.thread_id = m.thread_id)
+                          Buffers: shared hit=37 read=132204 written=133, temp read=17301 written=17340
+                          ->  Gather Merge  (cost=157048.31..212656.63 rows=477462 width=26) (actual time=1891.193..1992.158 rows=477117.00 loops=1)
+                                Workers Planned: 2
+                                Workers Launched: 2
+                                Buffers: shared hit=30 read=96429, temp read=17301 written=17340
+                                ->  Sort  (cost=156048.29..156545.64 rows=198942 width=26) (actual time=1884.984..1891.774 rows=159039.00 loops=3)
+                                      Sort Key: t.thread_id, l.category_id
+                                      Sort Method: external merge  Disk: 6928kB
+                                      Buffers: shared hit=30 read=96429, temp read=17301 written=17340
+                                      Worker 0:  Sort Method: external merge  Disk: 6400kB
+                                      Worker 1:  Sort Method: external merge  Disk: 6336kB
+                                      ->  Parallel Hash Join  (cost=18694.17..133779.41 rows=198942 width=26) (actual time=1723.677..1843.613 rows=159039.00 loops=3)
+                                            Hash Cond: (l.listing_id = t.listing_id)
+                                            Buffers: shared read=96429, temp read=14843 written=14876
+                                            ->  Parallel Seq Scan on listings l  (cost=0.00..97622.77 rows=999878 width=18) (actual time=0.336..93.624 rows=800000.00 loops=3)
+                                                  Buffers: shared read=87624
+                                            ->  Parallel Hash  (cost=15041.39..15041.39 rows=198942 width=24) (actual time=942.968..942.968 rows=159039.00 loops=3)
+                                                  Buckets: 131072  Batches: 4  Memory Usage: 7616kB
+                                                  Buffers: shared read=8805, temp written=1948
+                                                  ->  Parallel Seq Scan on chat_threads t  (cost=0.00..15041.39 rows=198942 width=24) (actual time=0.090..42.146 rows=159039.00 loops=3)
+                                                        Filter: (created_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone)
+                                                        Rows Removed by Filter: 240090
+                                                        Buffers: shared read=8805
+                          ->  Index Only Scan using idx_chat_messages_thread_sent on chat_messages m  (cost=0.43..206620.54 rows=4190941 width=24) (actual time=0.020..234.301 rows=4190915.00 loops=1)
+                                Heap Fetches: 0
+                                Index Searches: 1
+                                Buffers: shared hit=7 read=35775 written=133
+              ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.088..0.089 rows=12.00 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared read=1
+                    ->  Seq Scan on categories c  (cost=0.00..1.12 rows=12 width=11) (actual time=0.072..0.074 rows=12.00 loops=1)
+                          Buffers: shared read=1
+Planning:
+  Buffers: shared hit=606 read=66
+Planning Time: 5.833 ms
+Execution Time: 2593.546 ms

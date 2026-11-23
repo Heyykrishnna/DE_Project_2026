@@ -1,39 +1,39 @@
 === R01 run 1 ===
-Limit  (cost=0.42..1401.69 rows=40 width=71) (actual time=0.438..0.572 rows=40.00 loops=1)
-  Buffers: shared hit=23 read=44
-  ->  Index Scan using idx_listings_active_cat_city_posted on listings  (cost=0.42..22280.58 rows=636 width=71) (actual time=0.437..0.568 rows=40.00 loops=1)
+Limit  (cost=0.42..1366.63 rows=40 width=71) (actual time=0.774..3.095 rows=40.00 loops=1)
+  Buffers: shared hit=3 read=41
+  ->  Index Scan using idx_listings_active_cat_city_posted on listings  (cost=0.42..21996.37 rows=644 width=71) (actual time=0.773..3.091 rows=40.00 loops=1)
         Index Cond: ((category_id = 2) AND (city_id = 1))
         Filter: ((price >= '300000'::numeric) AND (price <= '600000'::numeric))
-        Rows Removed by Filter: 20
+        Rows Removed by Filter: 12
         Index Searches: 1
-        Buffers: shared hit=23 read=44
+        Buffers: shared hit=3 read=41
 Planning:
-  Buffers: shared hit=437 read=25
-Planning Time: 2.932 ms
-Execution Time: 0.588 ms
+  Buffers: shared hit=436 read=25
+Planning Time: 5.822 ms
+Execution Time: 3.120 ms
 === R01 run 2 ===
-Limit  (cost=0.42..1401.69 rows=40 width=71) (actual time=0.037..0.065 rows=40.00 loops=1)
-  Buffers: shared hit=67
-  ->  Index Scan using idx_listings_active_cat_city_posted on listings  (cost=0.42..22280.58 rows=636 width=71) (actual time=0.036..0.064 rows=40.00 loops=1)
+Limit  (cost=0.42..1366.63 rows=40 width=71) (actual time=0.027..0.122 rows=40.00 loops=1)
+  Buffers: shared hit=44
+  ->  Index Scan using idx_listings_active_cat_city_posted on listings  (cost=0.42..21996.37 rows=644 width=71) (actual time=0.026..0.119 rows=40.00 loops=1)
         Index Cond: ((category_id = 2) AND (city_id = 1))
         Filter: ((price >= '300000'::numeric) AND (price <= '600000'::numeric))
-        Rows Removed by Filter: 20
+        Rows Removed by Filter: 12
         Index Searches: 1
-        Buffers: shared hit=67
+        Buffers: shared hit=44
 Planning:
   Buffers: shared hit=461
-Planning Time: 0.678 ms
-Execution Time: 0.078 ms
+Planning Time: 1.242 ms
+Execution Time: 0.148 ms
 === R01 run 3 ===
-Limit  (cost=0.42..1401.69 rows=40 width=71) (actual time=0.034..0.061 rows=40.00 loops=1)
-  Buffers: shared hit=67
-  ->  Index Scan using idx_listings_active_cat_city_posted on listings  (cost=0.42..22280.58 rows=636 width=71) (actual time=0.034..0.059 rows=40.00 loops=1)
+Limit  (cost=0.42..1366.63 rows=40 width=71) (actual time=0.029..0.164 rows=40.00 loops=1)
+  Buffers: shared hit=44
+  ->  Index Scan using idx_listings_active_cat_city_posted on listings  (cost=0.42..21996.37 rows=644 width=71) (actual time=0.029..0.161 rows=40.00 loops=1)
         Index Cond: ((category_id = 2) AND (city_id = 1))
         Filter: ((price >= '300000'::numeric) AND (price <= '600000'::numeric))
-        Rows Removed by Filter: 20
+        Rows Removed by Filter: 12
         Index Searches: 1
-        Buffers: shared hit=67
+        Buffers: shared hit=44
 Planning:
   Buffers: shared hit=461
-Planning Time: 0.710 ms
-Execution Time: 0.073 ms
+Planning Time: 1.305 ms
+Execution Time: 0.192 ms

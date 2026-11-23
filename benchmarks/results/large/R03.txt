@@ -1,57 +1,57 @@
 === R03 run 1 ===
-Limit  (cost=23838.33..23838.43 rows=40 width=39) (actual time=41.307..41.310 rows=40.00 loops=1)
-  Buffers: shared hit=170 read=6092 written=423
-  ->  Sort  (cost=23838.33..23857.64 rows=7722 width=39) (actual time=41.307..41.308 rows=40.00 loops=1)
+Limit  (cost=22662.88..22662.98 rows=40 width=38) (actual time=426.131..426.137 rows=40.00 loops=1)
+  Buffers: shared hit=90 read=6022 written=1877
+  ->  Sort  (cost=22662.88..22681.23 rows=7341 width=38) (actual time=426.129..426.133 rows=40.00 loops=1)
         Sort Key: price
         Sort Method: top-N heapsort  Memory: 29kB
-        Buffers: shared hit=170 read=6092 written=423
-        ->  Bitmap Heap Scan on listings  (cost=131.17..23594.24 rows=7722 width=39) (actual time=11.369..39.729 rows=7500.00 loops=1)
+        Buffers: shared hit=90 read=6022 written=1877
+        ->  Bitmap Heap Scan on listings  (cost=130.81..22430.83 rows=7341 width=38) (actual time=7.464..421.960 rows=7519.00 loops=1)
               Recheck Cond: (((title)::text ~~* '%iphone 13%'::text) AND ((status)::text = 'ACTIVE'::text))
-              Heap Blocks: exact=6171
-              Buffers: shared hit=167 read=6092 written=423
-              ->  Bitmap Index Scan on idx_listings_active_title_trgm  (cost=0.00..129.24 rows=7722 width=0) (actual time=10.580..10.580 rows=7500.00 loops=1)
+              Heap Blocks: exact=6022
+              Buffers: shared hit=87 read=6022 written=1877
+              ->  Bitmap Index Scan on idx_listings_active_title_trgm  (cost=0.00..128.97 rows=7341 width=0) (actual time=6.626..6.628 rows=7519.00 loops=1)
                     Index Cond: ((title)::text ~~* '%iphone 13%'::text)
                     Index Searches: 1
-                    Buffers: shared hit=48 read=40
-Planning:
-  Buffers: shared hit=443 read=3
-Planning Time: 3.792 ms
-Execution Time: 41.494 ms
-=== R03 run 2 ===
-Limit  (cost=23838.33..23838.43 rows=40 width=39) (actual time=12.591..12.594 rows=40.00 loops=1)
-  Buffers: shared hit=3121 read=3141 written=13
-  ->  Sort  (cost=23838.33..23857.64 rows=7722 width=39) (actual time=12.591..12.592 rows=40.00 loops=1)
-        Sort Key: price
-        Sort Method: top-N heapsort  Memory: 29kB
-        Buffers: shared hit=3121 read=3141 written=13
-        ->  Bitmap Heap Scan on listings  (cost=131.17..23594.24 rows=7722 width=39) (actual time=2.031..11.860 rows=7500.00 loops=1)
-              Recheck Cond: (((title)::text ~~* '%iphone 13%'::text) AND ((status)::text = 'ACTIVE'::text))
-              Heap Blocks: exact=6171
-              Buffers: shared hit=3118 read=3141 written=13
-              ->  Bitmap Index Scan on idx_listings_active_title_trgm  (cost=0.00..129.24 rows=7722 width=0) (actual time=1.607..1.607 rows=7500.00 loops=1)
-                    Index Cond: ((title)::text ~~* '%iphone 13%'::text)
-                    Index Searches: 1
-                    Buffers: shared hit=48 read=40
+                    Buffers: shared hit=40 read=47
 Planning:
   Buffers: shared hit=444 read=2
-Planning Time: 1.165 ms
-Execution Time: 12.634 ms
-=== R03 run 3 ===
-Limit  (cost=23838.33..23838.43 rows=40 width=39) (actual time=9.401..9.404 rows=40.00 loops=1)
-  Buffers: shared hit=6262
-  ->  Sort  (cost=23838.33..23857.64 rows=7722 width=39) (actual time=9.400..9.401 rows=40.00 loops=1)
+Planning Time: 13.425 ms
+Execution Time: 426.564 ms
+=== R03 run 2 ===
+Limit  (cost=22662.88..22662.98 rows=40 width=38) (actual time=29.266..29.269 rows=40.00 loops=1)
+  Buffers: shared hit=5249 read=863 written=183
+  ->  Sort  (cost=22662.88..22681.23 rows=7341 width=38) (actual time=29.265..29.266 rows=40.00 loops=1)
         Sort Key: price
         Sort Method: top-N heapsort  Memory: 29kB
-        Buffers: shared hit=6262
-        ->  Bitmap Heap Scan on listings  (cost=131.17..23594.24 rows=7722 width=39) (actual time=2.178..8.690 rows=7500.00 loops=1)
+        Buffers: shared hit=5249 read=863 written=183
+        ->  Bitmap Heap Scan on listings  (cost=130.81..22430.83 rows=7341 width=38) (actual time=4.404..27.665 rows=7519.00 loops=1)
               Recheck Cond: (((title)::text ~~* '%iphone 13%'::text) AND ((status)::text = 'ACTIVE'::text))
-              Heap Blocks: exact=6171
-              Buffers: shared hit=6259
-              ->  Bitmap Index Scan on idx_listings_active_title_trgm  (cost=0.00..129.24 rows=7722 width=0) (actual time=1.753..1.753 rows=7500.00 loops=1)
+              Heap Blocks: exact=6022
+              Buffers: shared hit=5246 read=863 written=183
+              ->  Bitmap Index Scan on idx_listings_active_title_trgm  (cost=0.00..128.97 rows=7341 width=0) (actual time=3.689..3.689 rows=7519.00 loops=1)
                     Index Cond: ((title)::text ~~* '%iphone 13%'::text)
                     Index Searches: 1
-                    Buffers: shared hit=88
+                    Buffers: shared hit=49 read=38 written=7
+Planning:
+  Buffers: shared hit=445 read=1
+Planning Time: 2.340 ms
+Execution Time: 29.370 ms
+=== R03 run 3 ===
+Limit  (cost=22662.88..22662.98 rows=40 width=38) (actual time=13.610..13.612 rows=40.00 loops=1)
+  Buffers: shared hit=6097 read=15 written=7
+  ->  Sort  (cost=22662.88..22681.23 rows=7341 width=38) (actual time=13.609..13.610 rows=40.00 loops=1)
+        Sort Key: price
+        Sort Method: top-N heapsort  Memory: 29kB
+        Buffers: shared hit=6097 read=15 written=7
+        ->  Bitmap Heap Scan on listings  (cost=130.81..22430.83 rows=7341 width=38) (actual time=3.801..12.795 rows=7519.00 loops=1)
+              Recheck Cond: (((title)::text ~~* '%iphone 13%'::text) AND ((status)::text = 'ACTIVE'::text))
+              Heap Blocks: exact=6022
+              Buffers: shared hit=6094 read=15 written=7
+              ->  Bitmap Index Scan on idx_listings_active_title_trgm  (cost=0.00..128.97 rows=7341 width=0) (actual time=3.060..3.060 rows=7519.00 loops=1)
+                    Index Cond: ((title)::text ~~* '%iphone 13%'::text)
+                    Index Searches: 1
+                    Buffers: shared hit=87
 Planning:
   Buffers: shared hit=446
-Planning Time: 1.098 ms
-Execution Time: 9.443 ms
+Planning Time: 2.303 ms
+Execution Time: 13.701 ms

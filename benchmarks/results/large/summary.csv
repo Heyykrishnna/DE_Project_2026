@@ -1,31 +1,31 @@
 query_id,type,avg_ms,median_ms,min_ms,max_ms,scan_nodes
-R01,READ,0.246,0.078,0.073,0.588,Index Scan using idx_listings_active_cat_city_posted on listings
-R02,READ,0.860,0.323,0.312,1.944,Index Scan using idx_listings_active_cars_filter on listings
-R03,READ,21.190,12.634,9.443,41.494,Bitmap Heap Scan on listings | Bitmap Index Scan on idx_listings_active_title_trgm
-R04,READ,0.528,0.187,0.152,1.244,Index Scan using listings_pkey on listings | Index Scan using users_pkey on users | Index Only Scan using idx_seller_ratings_seller_stars on seller_ratings
-R05,READ,0.323,0.180,0.161,0.627,Index Only Scan using idx_listings_seller_status_view on listings
-R06,READ,3.270,0.714,0.676,8.420,Index Scan using idx_chat_threads_buyer_thread on chat_threads | Index Scan using listings_pkey on listings | Index Scan using idx_listings_seller_title_price on listings | Index Scan using uq_chat_threads_listing_buyer on chat_threads | Index Only Scan using idx_chat_messages_thread_sent on chat_messages
-R07,READ,0.428,0.397,0.301,0.587,Index Only Scan using idx_chat_threads_buyer_thread on chat_threads | Index Only Scan using idx_chat_messages_unread_thread on chat_messages | Index Only Scan using idx_listings_seller_status_view on listings | Index Scan using uq_chat_threads_listing_buyer on chat_threads
-R08,READ,53.129,32.585,32.452,94.351,Bitmap Heap Scan on listings | Bitmap Index Scan on idx_listings_mobiles_model_posted
-R09,READ,0.492,0.311,0.296,0.868,Index Scan using idx_listings_active_cat_lat_lon on listings
-R10,READ,5.899,5.285,4.639,7.774,Bitmap Heap Scan on listings | Bitmap Index Scan on idx_listings_active_expires
-R11,READ,33.645,9.763,8.848,82.323,Index Only Scan using idx_reports_open_listing_reason on reports | Index Scan using listings_pkey on listings
-R12,READ,1277.217,1218.854,1217.352,1395.446,Seq Scan on listings
-R13,READ,0.351,0.071,0.063,0.918,Seq Scan on boost_packages | Index Only Scan using idx_listings_boost_package on listings
-R14,READ,81.498,77.507,75.660,91.328,Bitmap Heap Scan on listings | Bitmap Index Scan on idx_listings_sold_at_cat | Seq Scan on categories
-R15,READ,334.265,335.448,294.384,372.962,Seq Scan on listings | Seq Scan on offers | Seq Scan on categories
-R16,READ,80.883,80.724,78.977,82.948,Seq Scan on listings | Index Only Scan using idx_favourites_saved_at on favourites
-R17,READ,206.217,205.937,205.833,206.882,Seq Scan on listings | Seq Scan on categories
-R18,READ,1174.162,831.813,719.451,1971.222,Index Only Scan using idx_listings_seller_title_price on listings
-R19,READ,221.005,22.985,14.461,625.570,Bitmap Heap Scan on listings | Bitmap Index Scan on idx_listings_active_cat_city_posted | Index Scan using uq_chat_threads_listing_buyer on chat_threads | Index Only Scan using idx_chat_messages_thread_sent on chat_messages
-R20,READ,87.769,87.397,85.883,90.026,Seq Scan on listings
-R21,READ,37.465,34.740,33.978,43.676,Index Only Scan using idx_seller_ratings_seller_stars on seller_ratings | Index Scan using users_pkey on users
-R22,READ,0.164,0.072,0.064,0.355,Index Only Scan using idx_listings_posted_desc_id on listings
-R23,READ,0.238,0.032,0.028,0.654,Index Scan using users_phone_key on users
-R24,READ,111.299,107.994,103.160,122.744,Seq Scan on listings | Seq Scan on categories
-R25,READ,951.665,927.515,886.745,1040.735,Seq Scan on listings | Seq Scan on chat_threads | Index Only Scan using idx_chat_messages_thread_sent on chat_messages | Seq Scan on categories
-W01,WRITE,3.435,1.636,1.478,7.191,(no scan)
-W02,WRITE,0.864,0.504,0.470,1.617,Index Only Scan using idx_listings_seller_status_view on listings | Index Scan using listings_pkey on listings
-W03,WRITE,1.910,1.782,1.766,2.183,Index Only Scan using idx_chat_threads_buyer_thread on chat_threads
-W04,WRITE,10402.853,10106.374,9990.217,11111.969,Bitmap Heap Scan on listings | Bitmap Index Scan on idx_listings_active_expires
-W05,WRITE,1.133,0.244,0.226,2.928,Index Only Scan using idx_offers_pending_listing on offers | Index Scan using idx_offers_pending_listing on offers
+R01,READ,1.153,0.192,0.148,3.120,Index Scan using idx_listings_active_cat_city_posted on listings
+R02,READ,4.980,0.443,0.374,14.124,Index Scan using idx_listings_active_cars_filter on listings
+R03,READ,156.545,29.370,13.701,426.564,Bitmap Heap Scan on listings | Bitmap Index Scan on idx_listings_active_title_trgm
+R04,READ,0.389,0.157,0.109,0.900,Index Scan using listings_pkey on listings | Index Scan using users_pkey on users | Index Only Scan using idx_seller_ratings_seller_stars on seller_ratings
+R05,READ,0.428,0.223,0.187,0.873,Index Only Scan using idx_listings_seller_status_view on listings
+R06,READ,3.349,0.322,0.282,9.443,Index Scan using idx_chat_threads_buyer_thread on chat_threads | Index Scan using listings_pkey on listings | Index Scan using idx_listings_seller_title_price on listings | Index Scan using uq_chat_threads_listing_buyer on chat_threads | Index Only Scan using idx_chat_messages_thread_sent on chat_messages
+R07,READ,0.411,0.209,0.197,0.827,Index Only Scan using idx_chat_threads_buyer_thread on chat_threads | Index Only Scan using idx_chat_messages_unread_thread on chat_messages | Index Only Scan using idx_listings_seller_status_view on listings | Index Scan using uq_chat_threads_listing_buyer on chat_threads
+R08,READ,175.613,50.114,39.850,436.875,Bitmap Heap Scan on listings | Bitmap Index Scan on idx_listings_mobiles_model_posted
+R09,READ,2.430,0.439,0.411,6.440,Index Scan using idx_listings_active_cat_lat_lon on listings
+R10,READ,29.704,3.009,2.937,83.166,Index Scan using idx_listings_active_expires on listings
+R11,READ,17.139,3.587,3.467,44.363,Index Only Scan using idx_reports_open_listing_reason on reports | Index Scan using listings_pkey on listings
+R12,READ,1365.666,1331.215,1322.945,1442.839,Seq Scan on listings
+R13,READ,0.288,0.064,0.059,0.742,Seq Scan on boost_packages | Index Only Scan using idx_listings_boost_package on listings
+R14,READ,39.910,34.195,32.193,53.343,Index Only Scan using idx_listings_sold_at_cat on listings | Seq Scan on categories
+R15,READ,527.811,470.763,386.357,726.312,Seq Scan on listings | Seq Scan on offers | Seq Scan on categories
+R16,READ,89.225,86.509,85.941,95.226,Index Scan using idx_listings_active_expires on listings | Index Only Scan using idx_favourites_saved_at on favourites
+R17,READ,210.701,211.859,208.121,212.122,Seq Scan on listings | Seq Scan on categories
+R18,READ,815.655,495.603,469.112,1482.249,Index Only Scan using idx_listings_seller_title_price on listings
+R19,READ,387.201,71.994,43.044,1046.565,Seq Scan on chat_threads | Bitmap Heap Scan on listings | Bitmap Index Scan on idx_listings_active_cat_city_posted | Index Only Scan using idx_chat_messages_thread_sent on chat_messages
+R20,READ,44.576,42.002,39.008,52.719,Index Only Scan using idx_listings_posted_desc_id on listings
+R21,READ,38.518,35.818,34.921,44.814,Index Only Scan using idx_seller_ratings_seller_stars on seller_ratings | Index Scan using users_pkey on users
+R22,READ,0.156,0.055,0.046,0.366,Index Only Scan using idx_listings_posted_desc_id on listings
+R23,READ,0.514,0.040,0.030,1.471,Index Scan using users_phone_key on users
+R24,READ,28.527,25.342,23.933,36.305,Index Only Scan using idx_listings_active_cat_lat_lon on listings | Seq Scan on categories
+R25,READ,1887.749,1650.784,1418.916,2593.546,Seq Scan on listings | Seq Scan on chat_threads | Index Only Scan using idx_chat_messages_thread_sent on chat_messages | Seq Scan on categories
+W01,WRITE,4.491,1.911,1.370,10.191,(no scan)
+W02,WRITE,0.256,0.062,0.059,0.648,Index Only Scan using idx_listings_seller_status_view on listings | Index Scan using listings_pkey on listings
+W03,WRITE,1.601,0.824,0.383,3.595,Index Only Scan using idx_chat_threads_buyer_thread on chat_threads
+W04,WRITE,24824.750,25963.487,16253.077,32257.687,Index Scan using idx_listings_active_expires on listings
+W05,WRITE,0.314,0.052,0.048,0.841,Index Only Scan using idx_offers_pending_listing on offers | Index Scan using idx_offers_pending_listing on offers

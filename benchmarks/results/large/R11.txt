@@ -1,72 +1,72 @@
 === R11 run 1 ===
-Sort  (cost=34846.36..34857.88 rows=4608 width=65) (actual time=82.223..82.257 rows=880.00 loops=1)
+Sort  (cost=31294.02..31304.25 rows=4090 width=65) (actual time=44.315..44.325 rows=300.00 loops=1)
   Sort Key: (count(*)) DESC
-  Sort Method: quicksort  Memory: 122kB
-  Buffers: shared hit=1874 read=1721
-  ->  Nested Loop  (cost=0.72..34565.96 rows=4608 width=65) (actual time=0.400..82.066 rows=880.00 loops=1)
-        Buffers: shared hit=1871 read=1721
-        ->  GroupAggregate  (cost=0.29..863.88 rows=4608 width=48) (actual time=0.273..5.128 rows=880.00 loops=1)
+  Sort Method: quicksort  Memory: 68kB
+  Buffers: shared hit=606 read=648
+  ->  Nested Loop  (cost=0.72..31048.67 rows=4090 width=65) (actual time=0.507..44.250 rows=300.00 loops=1)
+        Buffers: shared hit=603 read=648
+        ->  GroupAggregate  (cost=0.29..746.39 rows=4090 width=48) (actual time=0.376..3.415 rows=300.00 loops=1)
               Group Key: r.listing_id
               Filter: (count(*) >= 3)
-              Rows Removed by Filter: 11900
-              Buffers: shared read=72
-              ->  Index Only Scan using idx_reports_open_listing_reason on reports r  (cost=0.29..533.77 rows=16366 width=17) (actual time=0.258..1.580 rows=16320.00 loops=1)
+              Rows Removed by Filter: 7829
+              Buffers: shared read=51
+              ->  Index Only Scan using idx_reports_open_listing_reason on reports r  (cost=0.29..442.98 rows=15913 width=17) (actual time=0.364..1.427 rows=15873.00 loops=1)
                     Heap Fetches: 0
                     Index Searches: 1
-                    Buffers: shared read=72
-        ->  Index Scan using listings_pkey on listings l  (cost=0.43..7.31 rows=1 width=25) (actual time=0.087..0.087 rows=1.00 loops=880)
+                    Buffers: shared read=51
+        ->  Index Scan using listings_pkey on listings l  (cost=0.43..7.41 rows=1 width=25) (actual time=0.136..0.136 rows=1.00 loops=300)
               Index Cond: (listing_id = r.listing_id)
-              Index Searches: 880
-              Buffers: shared hit=1871 read=1649
+              Index Searches: 300
+              Buffers: shared hit=603 read=597
 Planning:
-  Buffers: shared hit=483 read=6
-Planning Time: 1.167 ms
-Execution Time: 82.323 ms
+  Buffers: shared hit=485 read=4
+Planning Time: 1.254 ms
+Execution Time: 44.363 ms
 === R11 run 2 ===
-Sort  (cost=34846.36..34857.88 rows=4608 width=65) (actual time=9.646..9.676 rows=880.00 loops=1)
+Sort  (cost=31294.02..31304.25 rows=4090 width=65) (actual time=3.546..3.554 rows=300.00 loops=1)
   Sort Key: (count(*)) DESC
-  Sort Method: quicksort  Memory: 122kB
-  Buffers: shared hit=3595
-  ->  Nested Loop  (cost=0.72..34565.96 rows=4608 width=65) (actual time=0.075..9.526 rows=880.00 loops=1)
-        Buffers: shared hit=3592
-        ->  GroupAggregate  (cost=0.29..863.88 rows=4608 width=48) (actual time=0.062..5.781 rows=880.00 loops=1)
+  Sort Method: quicksort  Memory: 68kB
+  Buffers: shared hit=1254
+  ->  Nested Loop  (cost=0.72..31048.67 rows=4090 width=65) (actual time=0.041..3.508 rows=300.00 loops=1)
+        Buffers: shared hit=1251
+        ->  GroupAggregate  (cost=0.29..746.39 rows=4090 width=48) (actual time=0.034..2.772 rows=300.00 loops=1)
               Group Key: r.listing_id
               Filter: (count(*) >= 3)
-              Rows Removed by Filter: 11900
-              Buffers: shared hit=72
-              ->  Index Only Scan using idx_reports_open_listing_reason on reports r  (cost=0.29..533.77 rows=16366 width=17) (actual time=0.042..1.210 rows=16320.00 loops=1)
+              Rows Removed by Filter: 7829
+              Buffers: shared hit=51
+              ->  Index Only Scan using idx_reports_open_listing_reason on reports r  (cost=0.29..442.98 rows=15913 width=17) (actual time=0.026..0.622 rows=15873.00 loops=1)
                     Heap Fetches: 0
                     Index Searches: 1
-                    Buffers: shared hit=72
-        ->  Index Scan using listings_pkey on listings l  (cost=0.43..7.31 rows=1 width=25) (actual time=0.004..0.004 rows=1.00 loops=880)
+                    Buffers: shared hit=51
+        ->  Index Scan using listings_pkey on listings l  (cost=0.43..7.41 rows=1 width=25) (actual time=0.002..0.002 rows=1.00 loops=300)
               Index Cond: (listing_id = r.listing_id)
-              Index Searches: 880
-              Buffers: shared hit=3520
+              Index Searches: 300
+              Buffers: shared hit=1200
 Planning:
   Buffers: shared hit=489
-Planning Time: 1.176 ms
-Execution Time: 9.763 ms
+Planning Time: 0.737 ms
+Execution Time: 3.587 ms
 === R11 run 3 ===
-Sort  (cost=34846.36..34857.88 rows=4608 width=65) (actual time=8.734..8.764 rows=880.00 loops=1)
+Sort  (cost=31294.02..31304.25 rows=4090 width=65) (actual time=3.426..3.434 rows=300.00 loops=1)
   Sort Key: (count(*)) DESC
-  Sort Method: quicksort  Memory: 122kB
-  Buffers: shared hit=3595
-  ->  Nested Loop  (cost=0.72..34565.96 rows=4608 width=65) (actual time=0.072..8.619 rows=880.00 loops=1)
-        Buffers: shared hit=3592
-        ->  GroupAggregate  (cost=0.29..863.88 rows=4608 width=48) (actual time=0.060..5.135 rows=880.00 loops=1)
+  Sort Method: quicksort  Memory: 68kB
+  Buffers: shared hit=1254
+  ->  Nested Loop  (cost=0.72..31048.67 rows=4090 width=65) (actual time=0.041..3.390 rows=300.00 loops=1)
+        Buffers: shared hit=1251
+        ->  GroupAggregate  (cost=0.29..746.39 rows=4090 width=48) (actual time=0.034..2.637 rows=300.00 loops=1)
               Group Key: r.listing_id
               Filter: (count(*) >= 3)
-              Rows Removed by Filter: 11900
-              Buffers: shared hit=72
-              ->  Index Only Scan using idx_reports_open_listing_reason on reports r  (cost=0.29..533.77 rows=16366 width=17) (actual time=0.040..1.148 rows=16320.00 loops=1)
+              Rows Removed by Filter: 7829
+              Buffers: shared hit=51
+              ->  Index Only Scan using idx_reports_open_listing_reason on reports r  (cost=0.29..442.98 rows=15913 width=17) (actual time=0.025..0.593 rows=15873.00 loops=1)
                     Heap Fetches: 0
                     Index Searches: 1
-                    Buffers: shared hit=72
-        ->  Index Scan using listings_pkey on listings l  (cost=0.43..7.31 rows=1 width=25) (actual time=0.004..0.004 rows=1.00 loops=880)
+                    Buffers: shared hit=51
+        ->  Index Scan using listings_pkey on listings l  (cost=0.43..7.41 rows=1 width=25) (actual time=0.002..0.002 rows=1.00 loops=300)
               Index Cond: (listing_id = r.listing_id)
-              Index Searches: 880
-              Buffers: shared hit=3520
+              Index Searches: 300
+              Buffers: shared hit=1200
 Planning:
   Buffers: shared hit=489
-Planning Time: 1.145 ms
-Execution Time: 8.848 ms
+Planning Time: 0.710 ms
+Execution Time: 3.467 ms
